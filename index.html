@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EDUVERSE GLOBAL | Learn Without Limits</title>
+<style>
+:root{
+--bg:#080d1b;--panel:#111a30;--card:#17223c;
+--text:#f5f7ff;--muted:#aab6d0;--purple:#8874ff;
+--cyan:#36d9e9;--border:#293653
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);
+font-family:Arial,sans-serif}
+nav{position:sticky;top:0;z-index:5;background:#10182af2;
+padding:17px 5%;display:flex;justify-content:space-between;
+align-items:center;border-bottom:1px solid var(--border)}
+.logo{font-size:23px;font-weight:900}
+.logo span{color:var(--purple)}
+button{cursor:pointer;border:0;border-radius:9px;padding:12px 17px;
+font-weight:bold}
+.primary{background:linear-gradient(110deg,#7865ff,#35cde5);color:white}
+.secondary{background:var(--card);color:white;border:1px solid var(--border)}
+nav button{background:transparent;color:white;padding:9px}
+main{max-width:1250px;margin:auto;padding:28px 20px}
+section{margin-bottom:55px;scroll-margin-top:90px}
+.hero{padding:65px 40px;border-radius:25px;
+background:radial-gradient(circle at 80% 20%,#493d9c,transparent 40%),
+linear-gradient(120deg,#151e3e,#101729);
+border:1px solid var(--border)}
+.hero h1{font-size:clamp(38px,6vw,68px);margin:20px 0}
+.hero h1 span{color:#a99aff}
+.hero p{color:#d0d7eb;line-height:1.8;max-width:650px}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2px;font-weight:bold}
+h2{margin-bottom:15px}
+.sub{color:var(--muted);line-height:1.7;margin-bottom:22px}
+.stats,.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.stats{grid-template-columns:repeat(4,1fr);margin-top:20px}
+.card{background:var(--panel);border:1px solid var(--border);
+border-radius:16px;padding:22px}
+.card p{color:var(--muted);line-height:1.7;margin-top:10px}
+.stat strong{font-size:28px;color:var(--cyan)}
+.stat small{display:block;color:var(--muted);margin-top:7px}
+.course-icon{font-size:42px;margin-bottom:15px}
+.course button{margin-top:16px}
+input,textarea,select{width:100%;padding:14px;margin:8px 0;
+background:var(--card);color:white;border:1px solid var(--border);
+border-radius:9px;font:inherit}
+textarea{min-height:100px;resize:vertical}
+.chat{height:330px;overflow:auto;background:#080e1d;
+padding:15px;border-radius:12px;margin:15px 0}
+.msg{padding:12px;margin:9px 0;border-radius:10px;
+background:#182541;line-height:1.6;white-space:pre-wrap}
+.user{background:#37306f;margin-left:12%}
+.progress{height:9px;background:var(--border);
+border-radius:20px;overflow:hidden;margin:15px 0}
+.progress div{height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan))}
+footer{text-align:center;padding:35px;background:var(--panel);color:var(--muted)}
+.hidden{display:none}
+@media(max-width:750px){
+.grid,.stats{grid-template-columns:repeat(2,1fr)}
+nav{flex-wrap:wrap;gap:10px}
+.hero{padding:35px 20px}
+}
+@media(max-width:480px){.grid,.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+ <div class="logo">EDU<span>VERSE</span> GLOBAL</div>
+ <div>
+  <button onclick="go('home')">Home</button>
+  <button onclick="go('courses')">Courses</button>
+  <button onclick="go('ai')">AI Tutor</button>
+  <button onclick="go('dashboard')">Dashboard</button>
+ </div>
+</nav>
+
+<main>
+<section id="home">
+ <div class="hero">
+  <div class="eyebrow">THE FUTURE OF GLOBAL EDUCATION</div>
+  <h1>Learn Without<br><span>Any Limits.</span></h1>
+  <p>Discover knowledge, develop skills, prepare for examinations
+  and explore the future with your personal AI learning assistant.</p>
+  <br><br>
+  <button class="primary" onclick="go('courses')">Explore Learning →</button>
+  <button class="secondary" onclick="go('ai')">Meet AI Tutor</button>
+ </div>
+ <div class="stats">
+  <div class="card stat"><strong>AI</strong><small>Smart Learning</small></div>
+  <div class="card stat"><strong>24/7</strong><small>Learning Access</small></div>
+  <div class="card stat"><strong>10+</strong><small>Subject Areas</small></div>
+  <div class="card stat"><strong>∞</strong><small>Learning Possibilities</small></div>
+ </div>
+</section>
+
+<section id="dashboard">
+ <div class="eyebrow">STUDENT CENTER</div>
+ <h2>My Learning Dashboard</h2>
+ <div class="grid">
+  <div class="card"><h3>📚 Enrolled Courses</h3><h2 id="count">0</h2></div>
+  <div class="card"><h3>⭐ Completed Lessons</h3><h2 id="done">0</h2></div>
+  <div class="card"><h3>🏆 Quiz Points</h3><h2 id="points">0</h2></div>
+ </div>
+ <br>
+ <div class="card">
+  <h3>Learning Progress</h3>
+  <div class="progress"><div id="bar" style="width:0%"></div></div>
+  <p id="progressText" class="sub">Start learning to track progress.</p>
+ </div>
+</section>
+
+<section id="courses">
+ <div class="eyebrow">GLOBAL KNOWLEDGE LIBRARY</div>
+ <h2>Explore Courses</h2>
+ <p class="sub">Choose your learning path.</p>
+ <input id="search" placeholder="Search subjects..." oninput="render()">
+ <div class="grid" id="courseGrid"></div>
+</section>
+
+<section id="notes">
+ <div class="eyebrow">KNOWLEDGE CENTER</div>
+ <h2>Educational Notes</h2>
+ <p class="sub">Explore subject explanations, definitions, examples,
+ formulas and practice questions.</p>
+ <div class="grid" id="noteGrid"></div>
+ <div class="card hidden" id="noteContent"></div>
+</section>
+
+<section id="ai">
+ <div class="eyebrow">YOUR PERSONAL AI TEACHER</div>
+ <h2>EDUVERSE AI Tutor 🤖</h2>
+ <p class="sub">Ask educational questions and learn step by step.</p>
+ <div class="card">
+  <select id="language">
+   <option>English</option><option>Telugu</option><option>Hindi</option>
+  </select>
+  <div class="chat" id="chat">
+   <div class="msg">Hello! I am EDUVERSE AI Tutor. Ask me any educational question!</div>
+  </div>
+  <textarea id="prompt" placeholder="Ask your educational question..."></textarea>
+  <button class="primary" onclick="askAI()">Ask AI →</button>
+  <button class="secondary" onclick="clearChat()">Clear Chat</button>
+  <p class="sub" id="aiStatus">AI connection: Waiting for secure backend.</p>
+ </div>
+</section>
+
+<section id="quiz">
+ <div class="eyebrow">TEST YOUR KNOWLEDGE</div>
+ <h2>Quick Quiz</h2>
+ <div class="card">
+  <h3 id="question">What does HTML stand for?</h3>
+  <div id="answers"></div>
+  <p id="result"></p>
+  <button class="secondary" onclick="nextQuiz()">Next Question →</button>
+ </div>
+</section>
+
+<section id="library">
+ <div class="eyebrow">LEARNING RESOURCES</div>
+ <h2>Digital Library</h2>
+ <div class="grid">
+  <div class="card"><h3>📖 Textbooks</h3><p>Subject-based study resources.</p></div>
+  <div class="card"><h3>📝 Exam Papers</h3><p>Practice examination papers.</p></div>
+  <div class="card"><h3>🎥 Video Lessons</h3><p>Video learning resources.</p></div>
+  <div class="card"><h3>💻 Coding Lab</h3><p>Programming practice.</p></div>
+  <div class="card"><h3>🎯 Career Center</h3><p>Explore educational career paths.</p></div>
+  <div class="card"><h3>📅 Study Planner</h3><p>Organize your daily learning.</p></div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="eyebrow">OUR MISSION</div>
+ <h2>Education for Everyone.</h2>
+ <p class="sub">EDUVERSE GLOBAL aims to make learning accessible,
+ interactive and engaging through technology, structured educational
+ content and AI-assisted learning.</p>
+</section>
+</main>
+
+<footer>
+ <div class="logo">EDU<span>VERSE</span> GLOBAL</div>
+ <p>Learn Without Limits. Achieve Without Borders.</p>
+ <p>© 2026 EDUVERSE GLOBAL · Educational platform</p>
+</footer>
+
+<script>
+const courses=[
+["💻","Web Development","HTML, CSS, JavaScript and website building."],
+["🤖","Artificial Intelligence","AI fundamentals and machine learning."],
+["⚛️","Physics","Motion, force, energy and electricity."],
+["🧪","Chemistry","Atomic structure, bonding and reactions."],
+["📐","Mathematics","Algebra, trigonometry and calculus."],
+["🧬","Biology","Cells, genetics and human biology."],
+["📊","Business & Finance","Financial literacy and business concepts."],
+["🔐","Cyber Security","Digital safety and security fundamentals."],
+["🎨","Graphic Design","Design principles and creative skills."]
+];
+let enrolled=JSON.parse(localStorage.getItem("evCourses")||"[]");
+let completed=JSON.parse(localStorage.getItem("evDone")||"[]");
+let points=Number(localStorage.getItem("evPoints")||0);
+
+function go(id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}
+function render(){
+ let term=document.getElementById("search").value.toLowerCase();
+ document.getElementById("courseGrid").innerHTML=courses.filter(c=>c.join(" ").toLowerCase().includes(term)).map((c,i)=>`
+ <div class="card"><div class="course-icon">${c[0]}</div>
+ <h3>${c[1]}</h3><p>${c[2]}</p>
+ <button class="primary" onclick="enroll(${i})">${enrolled.includes(i)?"Enrolled ✓":"Start Learning"}</button></div>`).join("");
+}
+function enroll(i){
+ if(!enrolled.includes(i))enrolled.push(i);
+ localStorage.setItem("evCourses",JSON.stringify(enrolled));
+ render();dashboard();showNote(i);go("notes");
+}
+const notes=[
+["HTML","HTML is the standard markup language used to structure web pages. Elements are represented using tags. Example: h1 creates a heading, p creates a paragraph and a creates a hyperlink.","HTML creates structure; CSS controls presentation; JavaScript adds behavior.","Create a simple webpage using headings, paragraphs and links."],
+["AI","Artificial Intelligence is a field of computing focused on systems that perform tasks associated with human intelligence. Examples include language understanding, image recognition and prediction.","Machine learning allows systems to learn patterns from data. Deep learning uses multi-layer neural networks.","Explain one real-world use of AI."],
+["Physics","Physics studies matter, energy, motion and their interactions. Newton's second law states that force equals mass multiplied by acceleration.","F = ma. SI unit of force: Newton (N). Work = Force × displacement in the direction of force.","Calculate force when mass is 2 kg and acceleration is 3 m/s²."],
+["Chemistry","Chemistry studies the composition, structure and properties of matter. Atoms contain protons, neutrons and electrons.","Atomic number = number of protons. Mass number = protons + neutrons.","Explain the difference between an atom and a molecule."],
+["Mathematics","Mathematics uses numbers, patterns and logical reasoning to solve problems. Algebra represents relationships using symbols.","Area of rectangle = length × width. Pythagorean theorem: a² + b² = c².","Find the area of a rectangle of length 8 and width 5."],
+["Biology","Biology is the study of living organisms. Cells are the basic structural and functional units of life.","DNA stores hereditary information. Photosynthesis converts light energy into chemical energy.","Explain the function of the cell membrane."],
+["Finance","Financial literacy involves understanding saving, budgeting, borrowing and investing.","Profit = Revenue − Costs. A budget compares income with planned expenses.","Create a simple monthly budget."],
+["Cyber Security","Cyber security protects devices, systems and information against unauthorized access and attacks.","Use strong unique passwords, multi-factor authentication and software updates.","Explain why multi-factor authentication is useful."],
+["Design","Graphic design communicates ideas visually using layout, typography, images and color.","Contrast, alignment, hierarchy and proximity are important design principles.","Create a poster using a clear visual hierarchy."]
+];
+function showNote(i){
+ let n=notes[i];let box=document.getElementById("noteContent");
+ box.classList.remove("hidden");
+ box.innerHTML=`<h2>${n[0]} – Complete Study Notes</h2>
+ <h3>Introduction</h3><p>${n[1]}</p>
+ <h3 style="margin-top:18px">Important Concepts / Formulas</h3><p>${n[2]}</p>
+ <h3 style="margin-top:18px">Practice Question</h3><p>${n[3]}</p>`;
+}
+function buildNotes(){
+ document.getElementById("noteGrid").innerHTML=notes.map((n,i)=>`
+ <div class="card"><h3>${n[0]} Notes</h3><p>Definitions, concepts and practice.</p>
+ <button class="secondary" onclick="showNote(${i})">Read Notes</button></div>`).join("");
+}
+function dashboard(){
+ document.getElementById("count").textContent=enrolled.length;
+ document.getElementById("done").textContent=completed.length;
+ document.getElementById("points").textContent=points;
+ let p=Math.min(100,Math.round(completed.length/Math.max(1,enrolled.length*3)*100));
+ document.getElementById("bar").style.width=p+"%";
+ document.getElementById("progressText").textContent=p+"% estimated progress";
+}
+let quiz=[
+ ["What does HTML stand for?",["Hyper Text Markup Language","High Tech Machine Language","Home Tool Markup Language"],0],
+ ["Which planet is called the Red Planet?",["Venus","Mars","Jupiter"],1],
+ ["What is the chemical formula for water?",["CO2","H2O","O2"],1],
+ ["What is 12 × 8?",["86","96","108"],1],
+ ["Which language styles webpages?",["CSS","SQL","Python"],0]
+];
+let qi=0,answered=false;
+function showQuiz(){
+ let q=quiz[qi];answered=false;
+ document.getElementById("question").textContent=q[0];
+ document.getElementById("result").textContent="";
+ document.getElementById("answers").innerHTML=q[1].map((a,i)=>
+ `<button class="secondary" style="display:block;width:100%;margin:8px 0;text-align:left" onclick="check(${i})">${a}</button>`).join("");
+}
+function check(i){
+ if(answered)return;answered=true;
+ let good=i===quiz[qi][2];
+ document.getElementById("result").textContent=good?"Correct! +10 points":"Incorrect. Correct answer: "+quiz[qi][1][quiz[qi][2]];
+ if(good){points+=10;localStorage.setItem("evPoints",points);dashboard();}
+ completed=Array.from(new Set([...completed,"quiz-"+qi]));
+ localStorage.setItem("evDone",JSON.stringify(completed));
+ dashboard();
+}
+function nextQuiz(){qi=(qi+1)%quiz.length;showQuiz()}
+function addMessage(msg,cls){
+ let d=document.createElement("div");d.className="msg "+cls;d.textContent=msg;
+ document.getElementById("chat").appendChild(d);
+ document.getElementById("chat").scrollTop=999999;
+}
+async function askAI(){
+ let box=document.getElementById("prompt"),question=box.value.trim();
+ if(!question)return;
+ addMessage(question,"user");box.value="";
+ let status=document.getElementById("aiStatus");
+ status.textContent="AI is thinking...";
+ try{
+  let response=await fetch("/api/chat",{
+   method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message:question,language:document.getElementById("language").value})
+  });
+  let data=await response.json();
+  if(!response.ok)throw Error(data.error||"AI service unavailable");
+  addMessage(data.answer||"No answer returned.","");
+  status.textContent="AI connected.";
+ }catch(e){
+  addMessage("AI connection is not configured yet. Please set up the secure backend and API key. Error: "+e.message,"");
+  status.textContent="Backend connection required.";
+ }
+}
+function clearChat(){
+ document.getElementById("chat").innerHTML="<div class='msg'>Hello! I am EDUVERSE AI Tutor. Ask me any educational question!</div>";
+}
+render();buildNotes();dashboard();showQuiz();
+</script>
+</body>
+</html>
